@@ -18,12 +18,6 @@ def index() -> Response:
 
 @app.route('/generate', methods=['POST'])
 def generate() -> Response:
-<<<<<<< HEAD
-    prompt = request.get_json()["prompt"]
-    if not prompt:
-        return jsonify({"error": "Prompt is required"}), 400
-
-=======
     req_body = request.get_json()
     if not req_body["name"]:
         return jsonify({"error": "Attraction name is required!"}), 400
@@ -41,7 +35,6 @@ def generate() -> Response:
                     Paragraph 1: Describe the place and its significance in a concise way.
                     Paragraph 2: Provide a brief history or background.
                     Avoid coordinates and formatting."""
->>>>>>> 464255d (move prompt to backend + frontend refactoring)
     response = co.chat(
         model='command-a-03-2025',
         message=prompt,

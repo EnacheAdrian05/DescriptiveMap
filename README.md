@@ -86,15 +86,11 @@ flowchart TD
 
 #### Request
 - **Method** : POST
-<<<<<<< HEAD
-- **Body** : {"prompt": the prompt built using the predefined template (for consistency)} 
-=======
 - **Body** : {
     "name": Name of the attraction,
     "location": Name of the locality where the attraction can be found,
     "coords": The precise coordinates of the attraction
 }
->>>>>>> 464255d (move prompt to backend + frontend refactoring)
 
 #### Response
 - **Body** : {"response" : the generated description}

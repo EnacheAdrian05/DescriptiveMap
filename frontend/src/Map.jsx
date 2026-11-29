@@ -27,6 +27,7 @@ async function fetchCenterCoordinates(searchQuery) {
   if (json.features?.length > 0) {
     return json.features[0].center;
   }
+  
   throw new Error("No coordinates found");
 }
 
@@ -42,34 +43,6 @@ function getPOIData(map) {
   );
 }
 
-<<<<<<< HEAD
-function fetchDescription(name, searchQuery, setDescription, coords) {
-  const prompt = `Write two clearly separated paragraphs about ${name} in ${searchQuery}, coordinates {${coords}}.
-
-Paragraph 1: Describe the place and its significance in a concise way.
-
-Paragraph 2: Provide a brief history or background.
-
-Avoid coordinates and formatting.`;
-
-  const url = `http://localhost:5000/generate`;
-  setDescription("Loading description...");
-  fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt })
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      let description = data.response;
-      description += `\n\nYou can find images of <a href="https://www.google.com/search?q=${encodeURIComponent(name)}
-      &tbm=isch" target="_blank" rel="noopener noreferrer">${name}</a> here.`;
-
-      setDescription(description);
-    })
-    .catch((error) => {
-      console.error("Error fetching description:", error);
-=======
 async function fetchDescription(name, location, coords, setDescription) {
   setDescription("Loading description...");
   try {
@@ -77,7 +50,6 @@ async function fetchDescription(name, location, coords, setDescription) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, location, coords }),
->>>>>>> 464255d (move prompt to backend + frontend refactoring)
     });
     const data = await res.json();
     if (!res.ok || !data.response) {
@@ -87,7 +59,9 @@ async function fetchDescription(name, location, coords, setDescription) {
       name
     )}&tbm=isch" target="_blank" rel="noopener noreferrer">${name}</a>`;
     setDescription(`${data.response}\n\nYou can find images of ${imagesLink} here.`);
-  } catch (err) {
+  } 
+  
+  catch (err) {
     console.error("Error fetching description:", err);
     setDescription(`Couldn't load a description for ${name}.`);
   }
@@ -100,6 +74,7 @@ function addPOIMarkers(map, poiFeatures, ctx, markersRef) {
     if (type === "Place Of Worship" && name?.toLowerCase().includes("troita")) {
       continue;
     }
+
     const color = ctx.poiColorMap[type];
     if (!color) continue;
 
