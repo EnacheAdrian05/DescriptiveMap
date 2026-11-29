@@ -18,7 +18,7 @@ flowchart TD
     C --> D{User Clicks on Map Marker}
     D --> E[Send HTTP POST Request to Server]
     E --> F[Python Server Receives Request]
-    F --> G[Formulate Prompt with Location]
+    F --> G[Formulate Prompt with Name, Location and Coordinates]
     G --> H[Call AI Model]
     H --> I[Process Model Response]
     I --> J[Send Description Back to Client]
@@ -86,7 +86,15 @@ flowchart TD
 
 #### Request
 - **Method** : POST
+<<<<<<< HEAD
 - **Body** : {"prompt": the prompt built using the predefined template (for consistency)} 
+=======
+- **Body** : {
+    "name": Name of the attraction,
+    "location": Name of the locality where the attraction can be found,
+    "coords": The precise coordinates of the attraction
+}
+>>>>>>> 464255d (move prompt to backend + frontend refactoring)
 
 #### Response
 - **Body** : {"response" : the generated description}
